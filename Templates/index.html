@@ -1,7 +1,25 @@
-{% extends 'base.html'%}
+{% extends "base.html" %}
 
-{% block title%}Hello{%endblock%}
+{% block title %}Startsida{% endblock %}
 
-{% block content%}
-<p>Detta är ett försök</p>
-{%endblock%}
+{% block content %}
+<div class="search-box">
+    <h1>Välkommen</h1>
+    <p class="welcome_text">Visit Skåne hjälper dig att hitta en aktivitet som passar just dig.</p>
+
+    <form action="result" method="GET" class="searchbar">
+        <label for="city">Stad</label>
+        <select id="city" name="city" required>
+            <option value="">Välj stad</option>
+            <option value="Malmö">Malmö</option>
+            <option value="Lund">Lund</option>
+            <option value="Helsingborg">Helsingborg</option>
+        </select>
+
+        <label for="date">Datum</label>
+        <input type="date" id="date" name="date" required>
+
+        <button type="submit">Sök</button>
+    </form>
+</div>
+{% endblock %}
