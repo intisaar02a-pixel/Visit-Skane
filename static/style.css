@@ -1,0 +1,63 @@
+body {
+    text-align: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin: 0;
+    min-height: 100vh;
+    text-align: center;
+    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
+    background-image: url("/static/images/startsida.jpg");
+    background-size: cover;
+    background-position: center;
+}
+
+h1 {
+    margin: 26vh 0 12px;
+    padding: 0 16px;
+    color: rgb(255, 255, 255);
+    font-size: clamp(3.2rem, 8vw, 5.5rem);
+    font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
+}
+
+.welcome_text {
+    margin: 0 0 24px;
+    color: rgb(0, 0, 0);
+}
+
+.search-box {
+    width: 660px;
+    max-width: 90%;
+    margin: 0 auto 50px;
+    padding: 28px 24px;
+    background-color: rgba(255, 255, 255, 0.615);
+    border-radius: 30px;
+}
+
+.searchbar {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 10px;
+    margin-top: 16px;
+}
+.searchbar select,
+.searchbar input {
+    flex: 1;
+    min-width: 0;
+    padding: 8px 10px;
+}
+
+.searchbar button {
+    margin-top: 0;
+    padding: 8px 18px;
+    cursor: pointer;
+}
+
+#map {
+    position: fixed;
+    top: 0;
+    right: 0;
+    width: 35%;
+    height: 100vh;
+}
