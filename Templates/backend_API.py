@@ -1,4 +1,4 @@
-//Lena
+#Lena
 
 
 
@@ -47,7 +47,7 @@
 
 
 
-///Racils del
+#Racils del
 
 
 
@@ -97,55 +97,159 @@
 
 
 
-//Intis del
+#Intis del
 
+import requests
 
 
+#hämta aktiviteter från Visit Sweden
+def get_all_activities(city):
 
+    url = "https://data.visitsweden.com/store/search"
 
+    query = f'public:true AND rdfType:http\\://schema.org/* AND metadata.predicate.literal.ad967f07:"{city}"'
 
+    limit = 100
+    offset = 0
+    activities = []
 
+    while offset < 58000:
 
+        params = {
+            "type": "solr",
+            "query": query,
+            "limit": limit,
+            "offset": offset,
+            "rdfFormat": "application/ld+json"
+        }
+
+        response = requests.get(url, params=params, timeout=30)
+        #ger ett fel om servern svarar med ett http fel
+        response.raise_for_status()
 
+        #här omvandlas svaeret till python data och poster under resource och children hämtas
+        data = response.json()
+        results = data.get("resource", {}).get("children", [])
+
+        activities.extend(results)
+
+        #om vi får under 100 poster break annars utöka offset
+        if len(results) < limit:
+            break
 
+        offset += limit
 
+    return activities
 
 
+#hitta aktivitetens information i @graph
+def get_graph_data(activity):
 
+    #hämtar grafen från aktivitetens metadata
+    graph = activity.get("metadata", {}).get("@graph", [])
 
+#här kopplas varje objekt till sitt id
+    nodes = {
+        item["@id"]: item
+        for item in graph
+        if "@id" in item
+    }
+    #här lokaliseras aktivitetsobjektet i grafen
+    root = next(
+        (
+            item for item in graph
+            if "schema:name" in item
+            and item.get("@type") != "schema:ImageObject"
+            and (
+                "schema:address" in item
+                or "schema:geo" in item
+                or "dcterms:spatial" in item
+            )
+        ),
+        None
+    )
+    #här returneras kopplingen mellan id och objekt samt aktivitetsobjekt
+    return nodes, root
 
 
+#hämta stad från aktivitetens adressen
+def get_city_from_address(activity):
 
+    nodes, root = get_graph_data(activity)
 
+    if not root:
+        return None
+    #här hämtas adressen från objektet
+    address = root.get("schema:address", {})
 
+    #kontrollera om adressen innehåller ett id och h'mtar då adressobjektet
+    if isinstance(address, dict) and "@id" in address:
+        address = nodes.get(address["@id"], {})
+    #om adressen är en lsita hämtas första objektet 
+    if isinstance(address, list):
+        address = address[0] if address else {}
+    #kontrollera att adressen är en dictionary
+    if isinstance(address, dict):
+        city = address.get("schema:addressLocality")
+        #hämtar textvärdet om staden ligger i en dictionary
+        if isinstance(city, dict):
+            city = city.get("@value")
 
+        return city
 
+    return None
 
 
+#hämta koordinater
+def get_coordinates(activity):
 
+    nodes, root = get_graph_data(activity)
 
+    if not root:
+        return None, None
+    #hämtar aktvititetens geografiska information
+    geo = root.get("schema:geo", {})
+    #hämtar koordinatobjektet genom dess id om det behövs
+    if isinstance(geo, dict) and "@id" in geo:
+        geo = nodes.get(geo["@id"], {})
+    #kontrollera att koordinatinformationen är en dictionary
+    if isinstance(geo, dict):
+        try:
+            lat = float(geo["schema:latitude"])
+            lon = float(geo["schema:longitude"])
+            return lat, lon
+        except (KeyError, TypeError, ValueError):
+            pass
 
+    return None, None
 
 
+#filtrera aktiviteter efter stad
+def search_activities(city, activities):
+    #går igenom aktiviteterna så att endast den valda staden finns kvar
+    return [
+        activity for activity in activities
+        if (get_city_from_address(activity) or "").strip().lower() == city.strip().lower()
+    ]
 
 
+if __name__ == "__main__":
 
+    city = input("\nAnge stad: ")
 
+    activities = get_all_activities(city)
+    #här filtreras aktiviteter utifrån stad
+    results = search_activities(city, activities)
 
+    print("\nAntal aktiviteter:", len(results))
+    #går igenom de som finns i resultatlistan, kontrollerar att de finns, skriver ut 
+    #aktivitetens id och namn
+    for activity in results:
 
+        nodes, root = get_graph_data(activity)
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+        if root:
+            print("ID:", root.get("@id"))
+            print("Namn:", root.get("schema:name"))
+            print("----------------------")
 
