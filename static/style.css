@@ -12,7 +12,24 @@ body {
     background-position: center;
 }
 
-h1 {
+nav{
+    display: flex;
+}
+
+nav  a{
+    text-decoration: none;
+    color: black;
+}
+
+#nav-links{
+    display: flex;
+    align-items: center;
+ 
+}
+#nav-links a{
+    margin: 10px;
+}
+#index h1 {
     margin: 26vh 0 12px;
     padding: 0 16px;
     color: rgb(255, 255, 255);
@@ -20,6 +37,9 @@ h1 {
     font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 }
 
+#site-btn{
+    justify-content: flex-start;
+}
 .welcome_text {
     margin: 0 0 24px;
     color: rgb(0, 0, 0);
@@ -60,4 +80,21 @@ h1 {
     right: 0;
     width: 35%;
     height: 100vh;
+}
+
+#activityList li{
+    background-color: aliceblue;
+    text-decoration: none;
+    width: 45vw;
+    height: 15vh;
+    list-style: none;
+    padding: 5px 15px;
+    box-sizing: border-box;
+    margin: 10px;
+    border-radius: 16px;
+    text-align: left;    
+}
+#activityList li p,#activityList li h2 {
+    margin-top: 10px;
+    margin-bottom: 0px;
 }

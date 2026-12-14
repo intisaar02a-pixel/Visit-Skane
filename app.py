@@ -11,5 +11,9 @@ def index():
 def activities(): 
     return render_template('activities.html')
 
+@app.route('/activity/city')
+def activityCity():
+    return render_template('city-date.html')
+
 if __name__ == "__main__":
     app.run( port=5001, debug=True )
