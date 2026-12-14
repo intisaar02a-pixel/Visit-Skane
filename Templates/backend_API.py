@@ -46,8 +46,8 @@
 
 
 
-
-
+#Lägg detta i intis main i for loopen 
+print("Grupp:", classifyActivity(root.get("@type")))
 
 
 
@@ -89,6 +89,7 @@ def get_activity_by_id(activity_id): #parameter som i java, tar emot id
         "info": root.get("schema:description"),
         "image": root.get("schema:image"),
         "category": root.get("@type"),
+        "group/weather": classifyActivity(root.get("@type")),
     }
 
 
@@ -97,3 +98,41 @@ def get_activity_by_id(activity_id): #parameter som i java, tar emot id
 
 
 
+def classifyActivity(category):
+    if category == "schema:LodgingBussiness": # bara vinter eller alla?
+        return "Accomodation"
+    elif category == "schema:FoodEstablishment": #alla årstider?
+        return "Food"
+    elif category == "schema:Place": # mild, warm, hot
+        return "Attraction"
+    elif category == "schema:Store": # mild eller cold
+        return "Shopping"
+    elif category == "schema:Event": #warm, hot, mild
+        return "Event"
+    elif category == "schema:Trip": #mild, warm 
+        return "Outdoors"
+    else:
+        return "Other"
+
+GROUP_WEATHER = {
+    "Accomodation": ["Cold", "Mild"],
+    "Food": ["Cold", "Mild", "Warm", "Hot"],
+    "Attraction": ["Mild", "Warm", "Hot"],
+    "Shopping": ["Cold", "Mild"],
+    "Event": ["Mild", "Warm", "Hot"],
+    "Outdoors": ["Mild", "Warm", "Hot"],
+}
+
+def filter_by_weather(activities, max_temp):
+    weather = classifyWeather(max_temp)
+    mathces = []
+
+    for activity in activities: 
+        nodes, root = get_graph_data(activity)
+
+        if root: 
+            group = classifyActivity(root.get("@type"))
+
+            if weather in GROUP_WEATHER.get(group, []):
+                matches.append(activity)
+    return matches
