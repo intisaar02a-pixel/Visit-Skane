@@ -115,7 +115,7 @@ def classifyActivity(category):
         return "Other"
 
 GROUP_WEATHER = {
-    "Accomodation": ["Cold", "Mild"],
+    "Accomodation": ["Cold", "Mild", "Warm", "Hot"],
     "Food": ["Cold", "Mild", "Warm", "Hot"],
     "Attraction": ["Mild", "Warm", "Hot"],
     "Shopping": ["Cold", "Mild"],
@@ -123,16 +123,3 @@ GROUP_WEATHER = {
     "Outdoors": ["Mild", "Warm", "Hot"],
 }
 
-def filter_by_weather(activities, max_temp):
-    weather = classifyWeather(max_temp)
-    mathces = []
-
-    for activity in activities: 
-        nodes, root = get_graph_data(activity)
-
-        if root: 
-            group = classifyActivity(root.get("@type"))
-
-            if weather in GROUP_WEATHER.get(group, []):
-                matches.append(activity)
-    return matches
