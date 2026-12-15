@@ -3,39 +3,41 @@
 {% block title %}city{% endblock %}
 
 {% block content %}
-<ul id="activityList">
-    <li>
-        <h2>Laddar...</h2>
-        <p>Hämtar aktiviteter från servern.</p>
-    </li>
-</ul>
+<ul id="activityList"></ul>
 
 <script type="text/javascript">
-    const baseURL = "/api/v1/activities";
+    const city = "Malmö";
+    const baseURL = `/api/v1/activities?city=${encodeURIComponent(city)}`;
 
     async function activitylist() {
         const options = {
             method: "GET",
             headers: {
-                "Accept": "application/json",
-            },
+                "Accept": "application/json"
+            }
         };
+
         const response = await fetch(baseURL, options);
-        const activity = await response.json();
-        console.log(activity);
+
+        if (!response.ok) {
+            console.error("HTTP-fel:", response.status);
+            return;
+        }
+
+        const activities = await response.json();
+        console.log(activities);
 
         const list = document.getElementById("activityList");
-        const activities = Array.isArray(activity) ? activity : [activity];
 
         list.innerHTML = "";
+
         activities.forEach((item) => {
             const li = document.createElement("li");
-            li.innerHTML = `
-                <h2>${item.namne}</h2>
-                <p>${item.info}</p>
-                <p>Kategori: ${item.kategori}</p>
-                <p>Bild: ${item.bild}</p>
-            `;
+            const heading = document.createElement("h2");
+
+            heading.textContent = item.name;
+
+            li.appendChild(heading);
             list.appendChild(li);
         });
     }
