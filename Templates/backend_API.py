@@ -203,26 +203,26 @@ def search_activities(city, activities):
     ]
 
 
-if __name__ == "__main__":
+#if __name__ == "__main__":
 
-    city = input("\nAnge stad: ")
+#    city = input("\nAnge stad: ")
 
-    activities = get_all_activities(city)
+#    activities = get_all_activities(city)
     #här filtreras aktiviteter utifrån stad
-    results = search_activities(city, activities)
+#    results = search_activities(city, activities)
 
-    print("\nAntal aktiviteter:", len(results))
+#    print("\nAntal aktiviteter:", len(results))
     #går igenom de som finns i resultatlistan, kontrollerar att de finns, skriver ut 
     #aktivitetens id och namn
-    for activity in results:
+#    for activity in results:
 
-        nodes, root = get_graph_data(activity)
+#        nodes, root = get_graph_data(activity)
 
-        if root:
-            print("ID:", root.get("@id"))
-            print("Namn:", root.get("schema:name"))
-            print("Kategori:", root.get("@type"))
-            print("----------------------")
+#        if root:
+#            print("ID:", root.get("@id"))
+#            print("Namn:", root.get("schema:name"))
+#            print("Kategori:", root.get("@type"))
+#            print("----------------------")
 
 
 #om användaren klickar på en aktivitet ska frontend kunna anroppa denna metod
@@ -315,5 +315,40 @@ def weather_lable(activity_list):
             "weather": weather,
         })
     return activities
+
+def get_activities_for_day(city, date, latitude, longitude):
+    
+    if latitude is None or longitude is None: 
+        return [ ]
+
+
+    activities = get_all_activities(city)
+    activities = search_activities(city, activities)
+
+    if not activities:
+        return[ ]
+
+    weather_data = getWeather(latitude, longitude)
+    daily = weather_data["daily"]
+
+    if date not in daily["time"]:
+        return [ ]
+
+    day_index = daily["time"].index(date)
+    max_temp = daily["temperature_2m_max"][day_index]
+
+    if max_temp is None: 
+        return [ ]
+
+    weather_category = classifyWeather(max_temp)
+
+    actiities_with_weather = weather_lable(activities)
+
+    return filter_activities_based_on_weather(
+        weather_category,
+        actiities_with_weather
+    )
+
+
 
 
