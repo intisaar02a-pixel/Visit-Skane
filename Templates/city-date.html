@@ -5,21 +5,13 @@
 {% block content %}
 <ul id="activityList">
     <li>
-        <h2>Aktivitet 1</h2>
-        <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Debitis, tenetur!</p>
-    </li>
-    <li>
-        <h2>Aktivitet 2</h2>
-        <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum, corrupti.</p>
-    </li>
-    <li>
-        <h2>Aktivitet 3</h2>
-        <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Distinctio, cum!</p>
+        <h2>Laddar...</h2>
+        <p>Hämtar aktiviteter från servern.</p>
     </li>
 </ul>
 
 <script type="text/javascript">
-    const baseURL = "http://127.0.0.1:5000/api/v1/activities";
+    const baseURL = "/api/v1/activities";
 
     async function activitylist() {
         const options = {
@@ -31,7 +23,7 @@
         const response = await fetch(baseURL, options);
         const activity = await response.json();
         console.log(activity);
-        
+
         const list = document.getElementById("activityList");
         const activities = Array.isArray(activity) ? activity : [activity];
 
@@ -47,5 +39,7 @@
             list.appendChild(li);
         });
     }
+
+    activitylist();
 </script>
 {% endblock %}
