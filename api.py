@@ -13,12 +13,14 @@ def get_activties():
     city_activities = backend_API.search_activities(city, raw_activities)
 
     activity_list = []
-    for raw_activity in city_activities:
-        nodes, activity_root = backend_API.get_graph_data(raw_activity)
-        if activity_root:
+    for activity in city_activities:
+        nodes, root = backend_API.get_graph_data(activity)
+        if root:
             activity_list.append({
-                "id": activity_root.get("@id"),
-                "name": activity_root.get("schema:name")
+                "id": root.get("@id"),
+                "name": root.get("schema:name")
             })
 
     return jsonify(activity_list), 200
+
+
