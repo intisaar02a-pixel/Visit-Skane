@@ -5,16 +5,32 @@
 {% block content %}
 <ul id="activityList">
     <li>
-        <h2>Aktivitet</h2>
+        <h2>Aktivitet 1</h2>
         <p>Lorem ipsum, dolor sit amet consectetur adipisicing elit. Debitis, tenetur!</p>
     </li>
     <li>
-        <h2>Aktivitet</h2>
+        <h2>Aktivitet 2</h2>
         <p>Lorem ipsum dolor sit amet consectetur adipisicing elit. Harum, corrupti.</p>
     </li>
     <li>
-        <h2>Aktivitet</h2>
+        <h2>Aktivitet 3</h2>
         <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Distinctio, cum!</p>
     </li>
 </ul>
+
+<script type="text/javascript">
+    const baseURL = "http://127.0.0.1:5001/";
+
+    async function activitylist() {
+        const options = {
+            method: "GET",
+            headers: {
+                "Accept": "application/json",
+            },
+        };
+        const response = await fetch(baseURL, options);
+        const activity = await response.json();
+        console.log(activity);
+    }
+</script>
 {% endblock %}
