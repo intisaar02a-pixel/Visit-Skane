@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+
+{% block title %}city{% endblock %}
+
+{% block content %}
+<ul id="activityList"></ul>
+
+<script type="text/javascript">
+    const city = "Malmö";
+    const baseURL = `/api/v1/activities?city=${encodeURIComponent(city)}`;
+
+    async function activitylist() {
+        const options = {
+            method: "GET",
+            headers: {
+                "Accept": "application/json"
+            }
+        };
+
+        const response = await fetch(baseURL, options);
+
+        if (!response.ok) {
+            console.error("HTTP-fel:", response.status);
+            return;
+        }
+
+        const activities = await response.json();
+        console.log(activities);
+
+        const list = document.getElementById("activityList");
+
+        list.innerHTML = "";
+
+        activities.forEach((item) => {
+            const li = document.createElement("li");
+            const heading = document.createElement("h2");
+
+            heading.textContent = item.name;
+
+            li.appendChild(heading);
+            list.appendChild(li);
+        });
+    }
+
+    activitylist();
+</script>
+{% endblock %}
