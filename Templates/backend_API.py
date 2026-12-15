@@ -342,11 +342,11 @@ def get_activities_for_day(city, date, latitude, longitude):
 
     weather_category = classifyWeather(max_temp)
 
-    actiities_with_weather = weather_lable(activities)
+    activities_with_weather = weather_lable(activities)
 
     return filter_activities_based_on_weather(
         weather_category,
-        actiities_with_weather
+        activities_with_weather
     )
 
 
