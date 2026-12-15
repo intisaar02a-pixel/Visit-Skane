@@ -8,19 +8,12 @@ api = Blueprint('api', __name__)
 @api.route('/api/v1/activities')
 def get_activties():
     city = request.args.get("city")
-    
-    raw_activities = backend_API.get_all_activities(city)
-    city_activities = backend_API.search_activities(city, raw_activities)
+    date = request.args.get("date")
+    latitude = request.args.get("latitude", type=float)
+    longitude = request.args.get("longitude", type=float)
 
-    activity_list = []
-    for activity in city_activities:
-        nodes, root = backend_API.get_graph_data(activity)
-        if root:
-            activity_list.append({
-                "id": root.get("@id"),
-                "name": root.get("schema:name")
-            })
+    activites = backend_API.get_activities_for_day(city, date, latitude, longitude)
 
-    return jsonify(activity_list), 200
+    return jsonify(activites), 200
 
 

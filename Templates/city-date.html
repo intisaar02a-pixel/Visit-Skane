@@ -7,7 +7,19 @@
 
 <script type="text/javascript">
     const city = "Malmö";
-    const baseURL = `/api/v1/activities?city=${encodeURIComponent(city)}`;
+    const date = "2026-12-20";
+    const latitude = 55.605;
+    const longitude = 13.003;
+
+    const params = new URLSearchParams({
+        city,
+        date,
+        latitude,
+        longitude
+    });
+
+    const baseURL = `/api/v1/activities?${params}`;
+    
 
     async function activitylist() {
         const options = {
