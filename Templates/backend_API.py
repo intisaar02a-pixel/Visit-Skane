@@ -254,9 +254,64 @@ def get_activity_by_id(activity_id): #parameter som i java, tar emot id
     if not root:
         return None
 
+    #TA BORT DETTA ELLER KALLA JSONIFY
     return { #skapa en dictionary med alölt från roten
         "name": root.get("schema:name"), 
         "info": root.get("schema:description"),
         "image": root.get("schema:image"),
         "category": root.get("@type"),
     }
+
+
+def classifyActivity(category):
+    if category == "schema:LodgingBusiness": # bara vinter eller alla?
+        return "Accomodation"
+    elif category == "schema:FoodEstablishment": #alla årstider?
+        return "Food"
+    elif category == "schema:Place": # mild, warm, hot
+        return "Attraction"
+    elif category == "schema:Store": # mild eller cold
+        return "Shopping"
+    elif category == "schema:Event": #warm, hot, mild
+        return "Event"
+    elif category == "schema:Trip": #mild, warm 
+        return "Outdoors"
+    else:
+        return "Other"
+
+GROUP_WEATHER = {
+    "Accomodation": ["Cold", "Mild", "Warm", "Hot"],
+    "Food": ["Cold", "Mild", "Warm", "Hot"],
+    "Attraction": ["Mild", "Warm", "Hot"],
+    "Shopping": ["Cold", "Mild"],
+    "Event": ["Mild", "Warm", "Hot"],
+    "Outdoors": ["Mild", "Warm", "Hot"],
+    "Other": ["Cold", "Mild", "Warm", "Hot"],
+}
+
+
+
+
+def weather_lable(activity_list):
+    activities = []
+    for activity in activity_list: 
+        nodes, root = get_graph_data(activity)
+        if not root:
+            continue
+        
+        category = root.get("@type")
+        if isinstance(category, list):
+            category = category[0] if category else None
+
+
+        group = classifyActivity(category)
+        weather = GROUP_WEATHER.get(group, [])
+
+        activities.append({
+            "id": root.get("@id"),
+            "name": root.get("schema:name"),
+            "group": group,
+            "weather": weather,
+        })
+    return activities
+
