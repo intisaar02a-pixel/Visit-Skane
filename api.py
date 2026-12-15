@@ -16,4 +16,3 @@ def get_activties():
 
     return jsonify(activites), 200
 
-

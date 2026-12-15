@@ -69,7 +69,6 @@ def filter_activities_based_on_weather(weather_category, activities):
 #            print(f"{dates[i]}: Temperature unavaileble")
 #main()
 
-import requests
 
 
 #hämta aktiviteter från Visit Sweden
@@ -290,7 +289,10 @@ GROUP_WEATHER = {
     "Other": ["Cold", "Mild", "Warm", "Hot"],
 }
 
-
+def get_text(value): 
+    if isinstance(value, dict):
+        return value.get("@value")
+    return value
 
 
 def weather_lable(activity_list):
@@ -310,7 +312,7 @@ def weather_lable(activity_list):
 
         activities.append({
             "id": root.get("@id"),
-            "name": root.get("schema:name"),
+            "name": get_text(root.get("schema:name")),
             "group": group,
             "weather": weather,
         })
