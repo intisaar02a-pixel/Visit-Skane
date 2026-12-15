@@ -37,7 +37,7 @@ def filter_activities_based_on_weather(weather_category, activities):
     return chosen_activities
    
 def main():
-    weather_data = getWeather(55.605, 13.003) #getWeather(41.385, 2.177) 
+    weather_data = getWeather(41.385, 2.177) #getWeather(55.605, 13.003)
     daily = weather_data["daily"]
     min_temp = daily["temperature_2m_min"]
     max_temp = daily["temperature_2m_max"]
