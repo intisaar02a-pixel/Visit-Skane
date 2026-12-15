@@ -67,7 +67,8 @@ def main():
             print("")
         else:
             print(f"{dates[i]}: Temperature unavaileble")
-main()
+if __name__ == "__main__":
+    main()
 
 import requests
 
