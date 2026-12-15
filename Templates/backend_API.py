@@ -221,6 +221,7 @@ if __name__ == "__main__":
         if root:
             print("ID:", root.get("@id"))
             print("Namn:", root.get("schema:name"))
+            print("Kategori:", root.get("@type"))
             print("----------------------")
 
 
