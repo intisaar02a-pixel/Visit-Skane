@@ -1,18 +1,17 @@
-from flask import Flask, request, jsonify
+from flask import Flask, request, jsonify, Blueprint
 
 
 app = Flask(__name__)
 
+api = Blueprint('api', __name__)
 
 @app.route('/api/v1/activities')
 def acitvities():
     activity_data = {
-        "namne" : "Bowling",
+        "name" : "Bowling",
         "info" : " Bowling i malmö ",
         "bild" : "image.jpg",
         "kategori": "innomhus"
         }
     return jsonify(activity_data), 200
 
-if __name__ ==  "__main__": 
-    app.run(debug=True)
