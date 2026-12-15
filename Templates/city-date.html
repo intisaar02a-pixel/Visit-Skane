@@ -19,7 +19,7 @@
 </ul>
 
 <script type="text/javascript">
-    const baseURL = "http://127.0.0.1:5001/";
+    const baseURL = "http://127.0.0.1:5000/api/v1/activities";
 
     async function activitylist() {
         const options = {
@@ -31,6 +31,21 @@
         const response = await fetch(baseURL, options);
         const activity = await response.json();
         console.log(activity);
+        
+        const list = document.getElementById("activityList");
+        const activities = Array.isArray(activity) ? activity : [activity];
+
+        list.innerHTML = "";
+        activities.forEach((item) => {
+            const li = document.createElement("li");
+            li.innerHTML = `
+                <h2>${item.namne}</h2>
+                <p>${item.info}</p>
+                <p>Kategori: ${item.kategori}</p>
+                <p>Bild: ${item.bild}</p>
+            `;
+            list.appendChild(li);
+        });
     }
 </script>
 {% endblock %}
