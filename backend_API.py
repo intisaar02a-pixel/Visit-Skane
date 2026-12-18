@@ -1,5 +1,12 @@
 import requests
 import json
+def hejKonflikt(namn, orsak, lista):
+    for hittepåVariabel in lista:
+        if hittepåVariabel is 5:
+            "gör"
+        else:
+            "detta"
+
 def getWeather(latitude, longitude):
     url = "https://api.open-meteo.com/v1/forecast"
     weather_parameters = {
