@@ -1,5 +1,24 @@
 import requests
 import json
+
+
+
+
+
+def makeConflict(latitude, max_temp): 
+    if conflict > 8: 
+        return "dåligt"
+    elif conflict < ickeexisterande: 
+        return "inget fel"
+     
+
+    for conflict in minlista: 
+        if not conflict:
+            continue
+    
+        
+
+
 def getWeather(latitude, longitude):
     url = "https://api.open-meteo.com/v1/forecast"
     weather_parameters = {
