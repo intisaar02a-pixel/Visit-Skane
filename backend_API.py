@@ -2,9 +2,6 @@ import requests
 import json
 
 
-
-
-
 def makeConflict(latitude, max_temp): 
     if conflict > 8: 
         return "dåligt"
@@ -16,7 +13,13 @@ def makeConflict(latitude, max_temp):
         if not conflict:
             continue
     
-        
+
+def hejKonflikt(namn, orsak, lista):
+    for hittepåVariabel in lista:
+        if hittepåVariabel is 5:
+            "gör"
+        else:
+            "detta"
 
 
 def getWeather(latitude, longitude):
