@@ -16,7 +16,20 @@
             <a href="#">Att göra</a>
         </div>
     </nav>
-    {%block content%} {%endblock%}
+    <div id="content">
+    {%block content%} 
+        <main>
+            {%block main%}
+            {%endblock%}
+        </main>
+        <aside>
+            {%block aside}
+            {%endblock%}
+        </aside>
+    {%endblock%}
+    </div>
+    <footer>
+    </footer>
 
 </body>
 </html>
