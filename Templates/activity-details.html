@@ -6,6 +6,81 @@
 
 {% block main %}
 
+<h1 id="activityName"></h1>
+
+<div class="activity-details-container">
+
+    <img id="activityImage" alt="Activity image">
+
+    <div class="activity-description">
+        <p id ="activityInfo"></p>
+        
+        <p id="activityCategory"></p>
+
+    </div>
+</div>
+
+
+<script>
+    const params = new URLSearchParams(window.location.search);
+    const activity_id = params.get("id");
+
+    console.log("Activity ID:", activity_id);
+
+    async function getActivityDetails() {
+        const response = await fetch(`/api/v1/activity?id=${activity_id}`);
+
+        if(!response.ok) {
+            console.error("HTTP-fel:", response.status);
+            return;
+        
+        }
+
+        const activity = await response.json();
+
+        console.log("Activity details:", activity);
+        console.log("Namn:", activity.image);
+        console.log("Bild:", activity.image);
+        console.log("Beskrivning:", activity.info);
+
+        document.getElementById("activityName").textContent = activity.name["@value"]
+
+        if(activity.info && activity.info.length > 0){
+            document.getElementById("activityInfo").textContent = activity.info[0]["@value"];
+
+        } else {
+            document.getElementById("activityInfo").textContent = 
+                "Ingen beskrivning tillgänglig"
+
+        }
+
+        const image = document.getElementById("activityImage");
+
+        if(activity.image && activity.image["@id"]){
+            image.src = activity.image["@id"]
+
+            image.onerror = function() {
+                image.style.display = "none";
+            };
+
+        } else {
+            image.style.display = "none";
+        }
+
+        if (activity.category){
+            document.getElementById("activityCategory").textContent = 
+                activity.category.replace("schema:", "")
+
+
+        }
+
+    }
+
+    getActivityDetails();
+
+
+</script>
+
 {% endblock %}
 {% endblock %}
 
