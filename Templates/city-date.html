@@ -8,7 +8,7 @@
 
 <script type="text/javascript">
     const city = "Malmö";
-    const date = "2026-12-22";
+    const date = "2026-12-23";
     const latitude = 55.605;
     const longitude = 13.003;
 
@@ -51,21 +51,14 @@
             heading.textContent = item.name;
 
             
-            heading.addEventListener("click", async () =>{
+            heading.addEventListener("click", () =>{
                 const detailParams = new URLSearchParams({
                     id: item.id
                 });
-                const response = await fetch(`/api/v1/activity?${detailParams}`);
+                window.location.href = `/activity/details?${detailParams}`;
 
-                if(!response.ok){
-                    console.error("HTTP-fel:", response.status);
-                    return;
-                }
 
-                const activity = await response.json();
-
-                console.log("Vald aktivitet:", activity);
-            })
+            });
 
             li.appendChild(heading);
             list.appendChild(li);
