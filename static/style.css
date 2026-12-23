@@ -98,3 +98,79 @@ nav  a{
     margin-top: 10px;
     margin-bottom: 0px;
 }
+
+/*För enskild aktivitets-sidan*/
+#activityName{
+    font-size : 2.5rem;
+    margin: 30px 20px;
+    text-align: center;
+
+}
+
+.activity-details-container{
+    display: flex;
+    flex-direction: row;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 35px;
+    width: 90%;
+    max-width: 1200px;
+    margin: 20px auto;
+}
+
+#activityImage {
+    width: 45%;
+    max-width: 550px;
+    height: 400px;
+    object-fit: cover;
+    border-radius: 12px;
+
+}
+
+.activity-description{
+    flex: 1;
+    max-width: 500px;
+    padding: 20px;
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 12px;
+    box-sizing: border-box;
+    text-align: left;
+
+
+}
+
+#activityInfo{
+    width: 100%;
+    font-size: 1rem;
+    line-height: 1.7;
+    text-align: left;
+    margin: 0;
+    padding: 0;
+    background-color: transparent;
+   
+}
+
+#activityCategory{
+    font-size: 0.9rem;
+    margin: 20px;
+}
+
+/*anpassning för midnre skärmarkanske ej behövs*/
+
+@media (max-width: 750px){
+    .activity-details-container{
+        flex-direction: column;
+        align-items: center;
+    }
+
+    #activityImage{
+        width: 100%;
+        box-sizing: border-box;
+
+    }
+    .activity-description{
+        width: 100%;
+    }
+    
+
+}
