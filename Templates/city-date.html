@@ -50,6 +50,23 @@
 
             heading.textContent = item.name;
 
+            
+            heading.addEventListener("click", async () =>{
+                const detailParams = new URLSearchParams({
+                    id: item.id
+                });
+                const response = await fetch(`/api/v1/activity?${detailParams}`);
+
+                if(!response.ok){
+                    console.error("HTTP-fel:", response.status);
+                    return;
+                }
+
+                const activity = await response.json();
+
+                console.log("Vald aktivitet:", activity);
+            })
+
             li.appendChild(heading);
             list.appendChild(li);
         });
