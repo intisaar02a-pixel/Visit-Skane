@@ -7,7 +7,6 @@ def get_activities_for_day(city, date, latitude, longitude):
     if latitude is None or longitude is None: 
         return [ ]
 
-
     activities = get_all_activities(city)
     activities = search_activities(city, activities)
 
@@ -29,11 +28,21 @@ def get_activities_for_day(city, date, latitude, longitude):
     weather_category = classifyWeather(max_temp)
 
     activities_with_weather = weather_lable(activities)
+    activities_with_weather = handle_names(activities_with_weather)
 
     return filter_activities_based_on_weather(
         weather_category,
         activities_with_weather
     )
+
+def handle_names(activities):
+    for activity in activities:
+        name = activity["name"]
+        if isinstance(name, list):
+            activity["name"] = name[0]["@value"]
+    return activities
+                            
+
 
 
 
