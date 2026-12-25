@@ -16,6 +16,9 @@ def get_activties():
 
     activites = API_handler.get_activities_for_day(city, date, latitude, longitude)
 
+    for activity in activites: # lägger till en rating för varje activity
+        activity["rating"] = ratings.get(activity["id"]) #none om ingen lagd 
+
     return jsonify(activites), 200
 
 @api.route('/api/v1/ratings', methods=['POST'])
