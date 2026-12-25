@@ -5,6 +5,8 @@ app = Flask(__name__)
 
 api = Blueprint('api', __name__)
 
+retings = {}
+
 @api.route('/api/v1/activities')
 def get_activties():
     city = request.args.get("city")
@@ -16,3 +18,6 @@ def get_activties():
 
     return jsonify(activites), 200
 
+@api.route('/api/v1/ratings', methods=['POST'])
+def rate_activity():
+    
