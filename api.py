@@ -5,7 +5,7 @@ app = Flask(__name__)
 
 api = Blueprint('api', __name__)
 
-retings = {}
+ratings = {}
 
 @api.route('/api/v1/activities')
 def get_activties():
