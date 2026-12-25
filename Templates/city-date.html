@@ -49,8 +49,14 @@
             const heading = document.createElement("h2");
 
             heading.textContent = item.name;
-
             li.appendChild(heading);
+
+            if(item.rating !== null){
+                const rating = document.createElement("p")
+                rating.textContent = "★".repeat(item.rating) + "☆".repeat(5 - item.rating);
+                li.appendChild(stars);
+            }
+            
             list.appendChild(li);
         });
     }
