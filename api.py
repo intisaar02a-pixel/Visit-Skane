@@ -20,4 +20,18 @@ def get_activties():
 
 @api.route('/api/v1/ratings', methods=['POST'])
 def rate_activity():
+
+    data = request.get_json(silent=True) #kaster ej fel om data ej är json ist'ället blir data tom
+
+    if data is None:
+        data = {}
+
+    activity_id = data.get("id")
+    stars = data.get("stars")
+
+    if not activity_id or stars not in [1, 2, 3, 4, 5]: #kontroll med felmedelande
+        return jsonify({"error": "Ogiltigt betyg"}), 400
     
+    ratings[activity_id] = stars 
+
+    return jsonify({"id": activity_id, "stars": stars}), 200
