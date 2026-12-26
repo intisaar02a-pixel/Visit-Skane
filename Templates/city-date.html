@@ -54,7 +54,7 @@
             if(item.rating !== null){
                 const rating = document.createElement("p")
                 rating.textContent = "★".repeat(item.rating) + "☆".repeat(5 - item.rating);
-                li.appendChild(stars);
+                li.appendChild(rating);
             }
             
             list.appendChild(li);
