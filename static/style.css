@@ -98,3 +98,16 @@ nav  a{
     margin-top: 10px;
     margin-bottom: 0px;
 }
+.date-navigation{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.date-navigation button{
+    background: none;
+    border: none;
+    font-size: 40px;
+    font-weight: bold;
+    color: black;
+    cursor: pointer;
+}
