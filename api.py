@@ -33,7 +33,7 @@ def rate_activity():
     stars = data.get("stars")
 
     if not activity_id or stars not in [1, 2, 3, 4, 5]: #kontroll med felmedelande
-        return jsonify({"error": "Ogiltigt betyg"}), 400
+        return jsonify({"error": "Not valid rating"}), 400
     
     ratings[activity_id] = stars 
 
