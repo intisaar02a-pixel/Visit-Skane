@@ -39,8 +39,8 @@
     const latitude = cities[city.toLowerCase()].latitude;
     const longitude =cities[city.toLowerCase()].longitude;
 
+  
 
-    
     async function activitylist() {
         
         const date = document.getElementById("currentDate").textContent;
@@ -80,6 +80,17 @@
             const heading = document.createElement("h2");
 
             heading.textContent = item.name;
+
+            
+            heading.addEventListener("click", () =>{
+                const detailParams = new URLSearchParams({
+                    id: item.id
+                });
+                window.location.href = `/activity/details?${detailParams}`;
+
+
+            });
+
             li.appendChild(heading);
 
             if(item.rating !== null){

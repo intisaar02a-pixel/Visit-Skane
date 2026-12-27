@@ -17,5 +17,14 @@ def activities():
 def activityCity():
     return render_template('city-date.html')
 
+#visar en detaljerad sida på dne valda aktiviteten
+@app.route('/activity/details')
+def activityDetails():
+    return render_template('activity-details.html')
+
 if __name__ == "__main__":
     app.run( port=5001, debug=True )
+
+@app.route('/activity/details')
+def activityDetails():
+    return render_template('activity-details.html')

@@ -21,6 +21,21 @@ def get_activties():
 
     return jsonify(activites), 200
 
+
+@api.route('/api/v1/activity')
+def get_specific_activity():
+    activity_id = request.args.get("id")
+
+    if not activity_id:
+        return jsonify({"error": "Activity ID is not found"}), 400
+    
+    activity = API_handler.get_specific_activity(activity_id)
+
+    if activity is None:
+        return jsonify({"error": "Activity not found"}), 404
+    
+    return jsonify(activity), 200
+
 @api.route('/api/v1/ratings', methods=['POST'])
 def rate_activity():
 
@@ -38,3 +53,4 @@ def rate_activity():
     ratings[activity_id] = stars 
 
     return jsonify({"id": activity_id, "stars": stars}), 200
+

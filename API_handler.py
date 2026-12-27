@@ -1,4 +1,4 @@
-from visitsweden_API import get_all_activities, search_activities, weather_lable
+from visitsweden_API import get_all_activities, search_activities, weather_lable, get_activity_by_id 
 from openmeteo_API import getWeather, classifyWeather, filter_activities_based_on_weather
 
 
@@ -35,6 +35,10 @@ def get_activities_for_day(city, date, latitude, longitude):
         activities_with_weather
     )
 
+
+def get_specific_activity(activity_id):
+    return get_activity_by_id(activity_id)
+
 def handle_names(activities):
     for activity in activities:
         name = activity["name"]
@@ -42,7 +46,6 @@ def handle_names(activities):
             activity["name"] = name[0]["@value"]
     return activities
                             
-
 
 
 
