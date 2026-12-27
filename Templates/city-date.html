@@ -4,25 +4,31 @@
 
 {% block content %}
 {%block main%}
+
+<div class="date-navigation">
+    <button id="previousDay">&larr;</button>
+    <h1 id="currentDate"></h1>
+    <button id="nextDay">&rarr;</button>
+</div>
+
 <ul id="activityList"></ul>
 
-<script type="text/javascript">
-    const city = "Malmö";
-    const date = "2026-12-28";
-    const latitude = 55.605;
-    const longitude = 13.003;
-
-    const params = new URLSearchParams({
-        city,
-        date,
-        latitude,
-        longitude
-    });
-
-    const baseURL = `/api/v1/activities?${params}`;
-    
-
+<script type="text/javascript">    
     async function activitylist() {
+        const city = "Malmö";
+        const date = document.getElementById("currentDate").textContent;
+        const latitude = 55.605;
+        const longitude = 13.003;
+
+        const params = new URLSearchParams({
+            city,
+            date,
+            latitude,
+            longitude
+        });
+
+    const baseURL = `/api/v1/activities?${params}`; 
+
         const options = {
             method: "GET",
             headers: {
@@ -61,11 +67,25 @@
             });
 
             li.appendChild(heading);
+
+            if(item.rating !== null){
+                const rating = document.createElement("p")
+                rating.textContent = "★".repeat(item.rating) + "☆".repeat(5 - item.rating);
+                li.appendChild(rating);
+            }
+            
             list.appendChild(li);
         });
     }
 
-    activitylist();
+    document.addEventListener("DOMContentLoaded", () => {
+         activitylist();
+
+         document.addEventListener("dateChanged", () => {
+         activitylist();
+        });
+    });
+   
 </script>
 {% endblock %}
 {% endblock %}
