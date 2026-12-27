@@ -307,15 +307,18 @@ def weather_lable(activity_list):
         if isinstance(category, list):
             category = category[0] if category else None
 
-
+#Ändrade även denna för pins på karta (ISA)
         group = classifyActivity(category)
         weather = GROUP_WEATHER.get(group, [])
+        lat, lon = get_coordinates(activity)
 
         activities.append({
             "id": root.get("@id"),
             "name": get_text(root.get("schema:name")),
             "group": group,
             "weather": weather,
+            "latitude": lat,
+            "longitude": lon,
         })
     return activities
 

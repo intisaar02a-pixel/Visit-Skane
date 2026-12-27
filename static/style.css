@@ -1,100 +1,206 @@
+/* BAS och LAYOUT */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
 body {
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
+    background-color: #1B4332;
+    color: #ffffff;
     margin: 0;
-    min-height: 100vh;
-    text-align: center;
-    font-family: 'Lucida Sans', 'Lucida Sans Regular', 'Lucida Grande', 'Lucida Sans Unicode', Geneva, Verdana, sans-serif;
-    background-image: url("/static/images/startsida.jpg");
-    background-size: cover;
-    background-position: center;
-}
-
-nav{
-    display: flex;
-}
-
-nav  a{
-    text-decoration: none;
-    color: black;
-}
-
-#nav-links{
-    display: flex;
-    align-items: center;
- 
-}
-#nav-links a{
-    margin: 10px;
-}
-#index h1 {
-    margin: 26vh 0 12px;
-    padding: 0 16px;
-    color: rgb(255, 255, 255);
-    font-size: clamp(3.2rem, 8vw, 5.5rem);
     font-family: 'Trebuchet MS', 'Lucida Sans Unicode', 'Lucida Grande', 'Lucida Sans', Arial, sans-serif;
 }
 
-#site-btn{
-    justify-content: flex-start;
-}
-.welcome_text {
-    margin: 0 0 24px;
-    color: rgb(0, 0, 0);
+/* NAVIGATION */
+nav {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 14px 24px;
 }
 
-.search-box {
+nav a {
+    text-decoration: none;
+    color: #f0fdf4;
+}
+
+#site-btn {
+    display: flex;
+    align-items: center;
+    font-size: 1.4rem;
+    font-weight: bold;
+}
+
+#nav-links {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+/* (main och aside) */
+#content {
+    display: flex;
+    align-items: flex-start;
+    gap: 28px;
+    padding: 16px 24px 32px;
+}
+
+main {
+    flex: 1;
+    min-width: 0;
+}
+
+aside {
+    width: 35%;
+    flex-shrink: 0;
+}
+
+body.home-page #content {
+    display: block;
+    padding: 0;
+}
+
+body.home-page aside {
+    display: none;
+}
+
+/* STARTSIDAN */
+body.home-page {
+    background-image: url("/static/images/startsida.jpg");
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+    min-height: 100vh;
+}
+
+#index {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 90vh;
+    padding: 24px 16px;
+    text-align: center;
+}
+
+#index h1 {
+    margin: 0 0 24px;
+    padding: 0 16px;
+    color: #ffffff;
+    font-size: clamp(3.5rem, 8vw, 6rem);
+    text-shadow: 0 4px 16px rgba(0, 0, 0, 0.4);
+}
+
+#index .welcome_text {
+    margin: 0 0 24px;
+    color: #000000;
+}
+
+#index .search-box {
     width: 660px;
     max-width: 90%;
-    margin: 0 auto 50px;
+    margin: 0 auto;
     padding: 28px 24px;
-    background-color: rgba(255, 255, 255, 0.615);
+    background-color: rgba(255, 255, 255, 0.78);
     border-radius: 30px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.14);
 }
 
-.searchbar {
+#index .searchbar {
     display: flex;
     flex-direction: row;
     align-items: center;
     gap: 10px;
     margin-top: 16px;
 }
-.searchbar select,
-.searchbar input {
+
+#index .searchbar select,
+#index .searchbar input {
     flex: 1;
     min-width: 0;
     padding: 8px 10px;
 }
 
-.searchbar button {
+#index .searchbar button {
     margin-top: 0;
     padding: 8px 18px;
     cursor: pointer;
 }
 
-#map {
-    position: fixed;
-    top: 0;
-    right: 0;
-    width: 35%;
-    height: 100vh;
+/*  AKTIVITETSLISTA och KARTA */
+
+#activityList h2 {
+    margin: 18px 0 8px;
+    font-size: 1.55rem;
+    font-weight: 700;
+    color: #ecfdf5;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.22);
+    padding-bottom: 4px;
+    max-width: 520px;
 }
 
-#activityList li{
-    background-color: aliceblue;
-    text-decoration: none;
-    width: 45vw;
-    height: 15vh;
-    list-style: none;
-    padding: 5px 15px;
-    box-sizing: border-box;
-    margin: 10px;
-    border-radius: 16px;
-    text-align: left;    
+#activityList ul {
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
 }
-#activityList li p,#activityList li h2 {
-    margin-top: 10px;
-    margin-bottom: 0px;
+
+#activityList li {
+    background-color: #ffffff;
+    border-left: 5px solid #74C69D;
+    list-style: none;
+    width: 100%;
+    max-width: 520px;
+    height: auto;
+    min-height: 0;
+    padding: 9px 16px;
+    margin: 0;
+    border-radius: 12px;
+    text-align: left;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.14);
+    transition: transform 0.15s ease, box-shadow 0.15s ease;
+}
+
+#activityList li:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.2);
+}
+
+
+#activityList li h3 {
+    margin: 0;
+    font-size: 1.15rem;
+    font-weight: 700;
+    color: #0f172a;
+}
+
+#activityList li p {
+    margin: 4px 0 0;
+    font-size: 1rem;
+    line-height: 1.25;
+    color: #d97706;
+}
+
+#map {
+    position: sticky;
+    top: 20px;
+    width: 100%;
+    height: calc(100vh - 40px);
+    border-radius: 16px;
+}
+
+/* FÖTTER */
+footer {
+    padding: 16px 24px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #d8f3dc;
+}
+
+body.home-page footer {
+    color: #ffffff;
+    text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
 }

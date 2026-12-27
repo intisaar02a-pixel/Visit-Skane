@@ -1,10 +1,16 @@
 {% extends "base.html" %}
 
-{% block title %}city{% endblock %}
+{% block title %}{{ city }} – Visit Skåne{% endblock %}
 
-{% block content %}
-{%block main%}
-<ul id="activityList"></ul>
+{% block nav_links %}
+    <a href="#hotell">Hotell</a>
+    <a href="#restaurang">Restaurang</a>
+    <a href="#att-göra">Att göra</a>
+{% endblock %}
+
+{% block main %}
+<h1 class="city-page-title">Visit Skåne</h1>
+<div id="activityList"></div>
 
 <script type="text/javascript">
     const city = "Malmö";
@@ -20,7 +26,6 @@
     });
 
     const baseURL = `/api/v1/activities?${params}`;
-    
 
     async function activitylist() {
         const options = {
@@ -40,28 +45,107 @@
         const activities = await response.json();
         console.log(activities);
 
-        const list = document.getElementById("activityList");
+        const container = document.getElementById("activityList");
+        container.innerHTML = "";
 
-        list.innerHTML = "";
+        const categoryOrder = ["Hotell", "Restaurang", "Att göra"];
+        const grouped = {
+            "Hotell": [],
+            "Restaurang": [],
+            "Att göra": []
+        };
 
         activities.forEach((item) => {
-            const li = document.createElement("li");
-            const heading = document.createElement("h2");
-
-            heading.textContent = item.name;
-            li.appendChild(heading);
-
-            if(item.rating !== null){
-                const rating = document.createElement("p")
-                rating.textContent = "★".repeat(item.rating) + "☆".repeat(5 - item.rating);
-                li.appendChild(rating);
-            }
-            
-            list.appendChild(li);
+            const category = categoryOrder.includes(item.category) ? item.category : "Att göra";
+            grouped[category].push(item);
         });
+
+        categoryOrder.forEach((categoryName) => {
+            const items = grouped[categoryName];
+            if (items.length === 0) return;
+
+            const section = document.createElement("section");
+            section.id = categoryName.toLowerCase().replace(/\s+/g, "-");
+
+            const categoryHeading = document.createElement("h2");
+            categoryHeading.textContent = categoryName;
+            section.appendChild(categoryHeading);
+
+            const ul = document.createElement("ul");
+
+            items.forEach((item) => {
+                const li = document.createElement("li");
+                const heading = document.createElement("h3");
+
+                heading.textContent = item.name;
+                li.appendChild(heading);
+
+                if (item.rating !== null && item.rating !== undefined) {
+                    const rating = document.createElement("p");
+                    rating.textContent = "★".repeat(item.rating) + "☆".repeat(5 - item.rating);
+                    li.appendChild(rating);
+                }
+
+                ul.appendChild(li);
+            });
+
+            section.appendChild(ul);
+            container.appendChild(section);
+        });
+        if (typeof renderActivityPins === "function") {
+            renderActivityPins(activities);
+        }
     }
 
     activitylist();
 </script>
 {% endblock %}
+
+{% block aside %}
+<link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css">
+<div id="map"></div>
+<script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+<script>
+    const map = L.map("map").setView([55.605, 13.003], 12);
+
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        attribution: "&copy; OpenStreetMap"
+    }).addTo(map);
+
+    const pinsLayer = L.layerGroup().addTo(map);
+
+    function parseCoord(val) {
+        if (typeof val === "number") return Number.isFinite(val) ? val : null;
+        if (typeof val === "string" && val.trim() !== "") {
+            const num = Number(val);
+            return Number.isFinite(num) ? num : null;
+        }
+        return null;
+    }
+
+    function renderActivityPins(activities) {
+        pinsLayer.clearLayers();
+        const bounds = [];
+
+        activities.forEach((item) => {
+            const lat = parseCoord(item.latitude ?? item.lat);
+            const lng = parseCoord(item.longitude ?? item.lng ?? item.lon);
+
+            if (lat !== null && lng !== null) {
+                const pin = L.marker([lat, lng]).addTo(pinsLayer);
+                const categoryText = item.category ? `<br><span>${item.category}</span>` : "";
+                pin.bindPopup(`<strong>${item.name}</strong>${categoryText}`);
+                bounds.push([lat, lng]);
+            }
+        });
+
+        if (bounds.length > 0) {
+            map.fitBounds(bounds, { padding: [30, 30], maxZoom: 14 });
+        }
+
+        setTimeout(() => {
+            map.invalidateSize();
+        }, 100);
+    }
+</script>
 {% endblock %}

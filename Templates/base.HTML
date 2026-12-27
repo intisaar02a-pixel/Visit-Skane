@@ -1,35 +1,39 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="sv">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %} Bas {% endblock%}</title>
+    <title>{% block title %}Bas{% endblock %}</title>
     <link rel="stylesheet" href="/static/style.css">
-    <script src="/static/front.js"></script>
+    <script src="/static/front.js" defer></script>
 </head>
-<body>
+<body class="{% block body_class %}{% endblock %}">
+    {% block nav %}
     <nav>
-        <div id="site-btn"><h1><a href="#">Visit Skåne</a></h1></div>
+        <div id="site-btn">
+            <a href="/">Visit Skåne</a>
+        </div>
         <div id="nav-links">
-            <a href="#">hotell</a>
-            <a href="#">Restaurang</a>
-            <a href="#">Att göra</a>
+            {% block nav_links %}{% endblock %}
         </div>
     </nav>
-    <div id="content">
-    {%block content%} 
-        <main>
-            {%block main%}
-            {%endblock%}
-        </main>
-        <aside>
-            {%block aside%}
-            {%endblock%}
-        </aside>
-    {%endblock%}
-    </div>
-    <footer>
-    </footer>
+    {% endblock %}
 
+    <div id="content">
+        {% block content %}
+            <main>
+                {% block main %}{% endblock %}
+            </main>
+            <aside>
+                {% block aside %}{% endblock %}
+            </aside>
+        {% endblock %}
+    </div>
+
+    <footer>
+        {% block footer %}
+        <p>© 2026 Visit Skåne</p>
+        {% endblock %}
+    </footer>
 </body>
 </html>
