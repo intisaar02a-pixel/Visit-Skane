@@ -12,22 +12,31 @@
 <h1 class="city-page-title">Visit Skåne</h1>
 <div id="activityList"></div>
 
+<div class="date-navigation">
+    <button id="previousDay">&larr;</button>
+    <h1 id="currentDate"></h1>
+    <button id="nextDay">&rarr;</button>
+</div>
+
+<ul id="activityList"></ul>
+
 <script type="text/javascript">
-    const city = "Malmö";
-    const date = "2026-12-27";
-    const latitude = 55.605;
-    const longitude = 13.003;
-
-    const params = new URLSearchParams({
-        city,
-        date,
-        latitude,
-        longitude
-    });
-
-    const baseURL = `/api/v1/activities?${params}`;
-
+    
     async function activitylist() {
+        const city = "Malmö";
+        const date = document.getElementById("currentDate").textContent;
+        const latitude = 55.605;
+        const longitude = 13.003;
+
+        const params = new URLSearchParams({
+            city,
+            date,
+            latitude,
+            longitude
+        });
+
+    const baseURL = `/api/v1/activities?${params}`; 
+
         const options = {
             method: "GET",
             headers: {
@@ -97,7 +106,14 @@
         }
     }
 
-    activitylist();
+    document.addEventListener("DOMContentLoaded", () => {
+         activitylist();
+
+         document.addEventListener("dateChanged", () => {
+         activitylist();
+        });
+    });
+   
 </script>
 {% endblock %}
 

@@ -204,3 +204,21 @@ body.home-page footer {
     color: #ffffff;
     text-shadow: 0 1px 6px rgba(0, 0, 0, 0.45);
 }
+
+#activityList li p,#activityList li h2 {
+    margin-top: 10px;
+    margin-bottom: 0px;
+}
+.date-navigation{
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+.date-navigation button{
+    background: none;
+    border: none;
+    font-size: 40px;
+    font-weight: bold;
+    color: black;
+    cursor: pointer;
+}
