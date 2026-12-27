@@ -19,9 +19,7 @@
 
     const urlSearch = new URLSearchParams(window.location.search);
     const city = urlSearch.get("city");
-    const date = urlSearch.get("date");
-    const latitude = 55.605;
-    const longitude = 13.003;
+    const initialDate = urlSearch.get("date");
 
     const cities = {
     malmö: {
@@ -38,25 +36,15 @@
     }
     };
 
-    const selectedFruit = "banana";
+    const latitude = cities[city.toLowerCase()].latitude;
+    const longitude =cities[city.toLowerCase()].longitude;
 
-    console.log(fruits[selectedFruit].price);
-    
-    const params = new URLSearchParams({
-        city,
-        date,
-        latitude,
-        longitude
-    });
 
-    const baseURL = `/api/v1/activities?${params}`;
     
     async function activitylist() {
-        const city = "Malmö";
+        
         const date = document.getElementById("currentDate").textContent;
-        const latitude = 55.605;
-        const longitude = 13.003;
-
+        
         const params = new URLSearchParams({
             city,
             date,

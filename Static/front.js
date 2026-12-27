@@ -22,7 +22,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
     let today = new Date();
     today.setHours(0,0,0,0);
-    let currentDate = new Date(today);
+    let currentDate = new Date(`${initialDate}T00:00:00`);
     let maxDate = new Date (today);
     maxDate.setDate(maxDate.getDate() + 15);
 
