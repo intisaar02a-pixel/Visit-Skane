@@ -6,6 +6,7 @@ app = Flask(__name__)
 api = Blueprint('api', __name__)
 
 ratings = {}
+fake_ratings = {0: 4, 3: 2}
 
 @api.route('/api/v1/activities')
 def get_activties():
@@ -16,8 +17,11 @@ def get_activties():
 
     activites = API_handler.get_activities_for_day(city, date, latitude, longitude)
 
-    for activity in activites: # lägger till en rating för varje activity
-        activity["rating"] = ratings.get(activity["id"]) #none om ingen lagd 
+    for index, activity in enumerate(activites):
+        if index in fake_ratings:
+            ratings.setdefault(activity["id"], fake_ratings[index])
+        activity["rating"] = ratings.get(activity["id"])
+        
 
     return jsonify(activites), 200
 
