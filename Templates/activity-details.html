@@ -39,7 +39,7 @@
         if (response.ok) {
             showStars(number);
         } else {
-            alert("Kould not save the rating, try again!");
+            alert("Could not save the rating, try again!");
         }
     }
 
@@ -51,7 +51,7 @@
             const button = document.createElement("button"); 
             button.textContent = number <= rating ? "★" : "☆"; 
             button.style.fontSize = "2rem";
-            buttom.style.cursor = "pointer"; 
+            button.style.cursor = "pointer"; 
 
             button.addEventListener("click", function () {
                 saveStars(number);
