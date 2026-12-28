@@ -43,6 +43,24 @@
         }
     }
 
+    function showStars(rating) {
+        const container = document.getElementById("stars");
+        container.innerHTML = ""; 
+
+        for (let number = 1; number <= 5; number++) {
+            const button = document.createElement("button"); 
+            button.textContent = number <= rating ? "★" : "☆"; 
+            button.style.fontSize = "2rem";
+            buttom.style.cursor = "pointer"; 
+
+            button.addEventListener("click", function () {
+                saveStars(number);
+            });
+           
+            container.appendChild(button);     
+        }
+    }
+
     async function getActivityDetails() {
         const response = await fetch(`/api/v1/activity?id=${activity_id}`);
 
