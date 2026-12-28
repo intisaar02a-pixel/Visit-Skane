@@ -29,6 +29,20 @@
 
     console.log("Activity ID:", activity_id);
 
+    async function saveStars(number) {
+        const response = await fetch("/api/v1/ratings", {
+            method: "POST",
+            headers: { "Content-Type": "application/json"}, 
+            body: JSON.stringify({ id: activity_id, stars: number })
+        });
+
+        if (response.ok) {
+            showStars(number);
+        } else {
+            alert("Kould not save the rating, try again!");
+        }
+    }
+
     async function getActivityDetails() {
         const response = await fetch(`/api/v1/activity?id=${activity_id}`);
 
@@ -39,6 +53,7 @@
         }
 
         const activity = await response.json();
+        showStars(activity.rating);
         
 
         console.log("Activity details:", activity);
