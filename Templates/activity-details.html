@@ -6,7 +6,9 @@
 
 {% block main %}
 
-<h1 id="activityName"></h1>
+<h1 id="activityName"></h1> 
+
+<div id="stars"></div>
 
 <div class="activity-details-container">
 
@@ -37,6 +39,7 @@
         }
 
         const activity = await response.json();
+        
 
         console.log("Activity details:", activity);
         console.log("Namn:", activity.image);
