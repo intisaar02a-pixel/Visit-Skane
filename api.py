@@ -32,7 +32,9 @@ def get_specific_activity():
     activity = API_handler.get_specific_activity(activity_id)
 
     if activity is None:
-        return jsonify({"error": "Activity not found"}), 404
+        return jsonify({"error": "Activity not found"}), 404 
+    
+    activity["rating"] = ratings.get(activity_id)
     
     return jsonify(activity), 200
 
