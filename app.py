@@ -25,6 +25,6 @@ def activityDetails():
 if __name__ == "__main__":
     app.run( port=5001, debug=True )
 
-@app.route('/activity/details')
+'''@app.route('/activity/details')
 def activityDetails():
-    return render_template('activity-details.html')
+    return render_template('activity-details.html')'''

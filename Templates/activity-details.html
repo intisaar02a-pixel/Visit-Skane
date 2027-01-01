@@ -16,9 +16,8 @@
 
     <div class="activity-description">
         <p id ="activityInfo"></p>
-        
+        <p ><a id="activitySearch" target="_blank">Sök på aktivetet för mer info och bokning</a></p>
         <p id="activityCategory"></p>
-
     </div>
 </div>
 
@@ -80,6 +79,11 @@
         console.log("Beskrivning:", activity.info);
 
         document.getElementById("activityName").textContent = activity.name["@value"]
+
+        const activityName = activity.name["@value"];
+
+        document.getElementById("activitySearch").href =
+        `https://www.google.com/search?q=${encodeURIComponent(activityName)}`;
 
         if(activity.info && activity.info.length > 0){
             document.getElementById("activityInfo").textContent = activity.info[0]["@value"];
