@@ -79,9 +79,9 @@
         console.log("Beskrivning:", activity.info);
 
         document.getElementById("activityName").textContent = activity.name["@value"]
-
+        //söklänk - tar namnet på aktiviteten och lägger in det i en google länk 
         const activityName = activity.name["@value"];
-
+        //Fortsättning på google länk
         document.getElementById("activitySearch").href =
         `https://www.google.com/search?q=${encodeURIComponent(activityName)}`;
 
