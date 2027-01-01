@@ -6,7 +6,9 @@
 
 {% block main %}
 
-<h1 id="activityName"></h1>
+<h1 id="activityName"></h1> 
+
+<div id="stars"></div>
 
 <div class="activity-details-container">
 
@@ -27,6 +29,38 @@
 
     console.log("Activity ID:", activity_id);
 
+    async function saveStars(number) {
+        const response = await fetch("/api/v1/ratings", {
+            method: "POST",
+            headers: { "Content-Type": "application/json"}, 
+            body: JSON.stringify({ id: activity_id, stars: number })
+        });
+
+        if (response.ok) {
+            showStars(number);
+        } else {
+            alert("Could not save the rating, try again!");
+        }
+    }
+
+    function showStars(rating) {
+        const container = document.getElementById("stars");
+        container.innerHTML = ""; 
+
+        for (let number = 1; number <= 5; number++) {
+            const button = document.createElement("button"); 
+            button.textContent = number <= rating ? "★" : "☆"; 
+            button.style.fontSize = "2rem";
+            button.style.cursor = "pointer"; 
+
+            button.addEventListener("click", function () {
+                saveStars(number);
+            });
+           
+            container.appendChild(button);     
+        }
+    }
+
     async function getActivityDetails() {
         const response = await fetch(`/api/v1/activity?id=${activity_id}`);
 
@@ -37,6 +71,8 @@
         }
 
         const activity = await response.json();
+        showStars(activity.rating);
+        
 
         console.log("Activity details:", activity);
         console.log("Namn:", activity.image);
